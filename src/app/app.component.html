@@ -1,0 +1,13 @@
+<html>
+  <body>
+    <app-top-bar></app-top-bar>
+    <canvas
+      class="soccerField"
+      #soccerField
+      (mousedown)="onMouseDown($event)"
+      (mousemove)="onMouseMove($event)"
+      (mouseup)="onMouseUp()"
+    >
+    </canvas>
+  </body>
+</html>

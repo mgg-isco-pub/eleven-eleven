@@ -1,0 +1,7 @@
+.soccerField {
+  position: relative;
+  left: 0px;
+  top: 0px;
+  /* debug soccerfield size outline: yellow solid 1px;*/
+  background-color: darkgreen;
+}

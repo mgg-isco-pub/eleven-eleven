@@ -1,0 +1,21 @@
+<div class="topBar">
+    <span class="teamName" [style.color]="team1Color">{{team1Name}}</span>
+    <input type="number" class="num-players" min="1" max="11" value="11">
+    <span class="clock">00:00</span>
+    
+    <button class="startbutton" mat-raised-button color="primary"
+        (click)="startClick()">{{g.context.startButtonText}}</button>
+    Context Size:
+    <select (change)="g.setLlmContextSize($event)">
+        <option value="SMALL">Small</option>
+        <option value="MEDIUM">Medium</option>
+        <option value="LARGE">Large</option>
+    </select>
+    <mat-checkbox class="checkBox" [checked]="g.showGridMovement" (change)="g.toggleDebugGridMovement()">Grid Movement
+    </mat-checkbox>
+    <!-- TODO MGG  -->
+    <mat-checkbox class="checkBox" [checked]="g.showInfluence" (change)="g.toggleDebugInfluence()">Influence
+    </mat-checkbox>
+    <span class="teamName" [style.color]="team2Color">{{team2Name}}</span>
+    <input type="number" class="num-players" min="1" max="11" value="11">
+</div>

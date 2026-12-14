@@ -1,0 +1,154 @@
+ELEVEN-ELEVEN
+-------------
+create a basic soccer like sim
+
+X draw players as circles
+X a ball appears at random position 
+X show currently selected players
+X determine closest player to the ball
+X transparent players so they are still visible when very close to each other
+X fixed goalkeepers
+x Create basic player roles
+X create space for top bar:
+   X START/PAUSE button
+   X team names
+X support basic formations
+X different color for goalkeepers
+
+X create designated zones 
+    X for team 
+    X for each player
+
+X Each player should move only on designated areas of influcence
+
+X Fix chasing speed, player is moving too fast (unify vector)
+
+X be able to move players or the ball with the mouse when paused/not started
+
+X Selected Player was getting lost when chasing ball
+
+X build player grid between relevant players
+
+X show the grid of players inDebugMode
+
+X be able to pause the game, with a method call (move methods into Game)
+
+X show distance on top of every grid line with small font
+
+X Checkbox for debug mode
+
+X Style improvment for topbar
+
+X recalculate distance while grabing players/ball
+X recalculate selected player while grabing players/ball
+
+X determine ball possesion
+X Show that the player has the ball (change ball color)
+
+X When moving ball or player, in pause mode, determine and show ball possesion
+
+X When creating grid, if the distance is too far away, dont create the connection
+
+X Checkbox for show influece lines
+
+X move more static Game fields into GameContext
+
+X connect attackers on the players grid 
+
+X improve chase ball, using direction of ball (sum of vectors)
+
+X random pass at fixed speed
+
+X Size of certain elements must be calculated based on the size of the field (not fixed values)
+
+X set Goal dimension
+
+X When NOT in possesion
+    X calculate and use tension to keep formation
+    X When high tension get close to teammates
+    X keep selected player on his influence area
+    X stretch players influence area when ball goes beyond half-field
+    X reduce players influence area when ball returns to the half-field
+
+/ paint all field lines
+    X move Goal from SoccerTeam to SoccerField 
+    X move goalSize to SoccerField 
+    X Paint the two goals
+    - Paint the two areas
+
+/ Fixes:
+    X Fix NAN error con unitary vector calculation
+    X separate visual debugging of influece lines and player grid/movement lines 
+    X A player that chases the ball is not returning to his formation
+    X when player is too far from ball stop chase return back to formation
+    X as soon as a player makes a pass, tries to chase his own pass
+    X players that were chasing ball stop moving, dont return to formation
+    - randomPass should not be used, player losses possesion when very far from team
+    
+- Show speed,deltas and currentAction when mouse over a player/ball
+
+- Add to player
+    - random shoot power (random min-max)
+    - energy 
+
+- Link energy to speed (stop player with low energy, gain energy after a few seconds)
+
+/ When in possesion 
+    / move with the ball
+    / logic to detect when to move with the ball when to pass
+        X pass when player near influence border
+        X pass when other player is too near
+    - teammate without ball moves to the target (acompaña, makes a run)
+    - when to shoot (distance to goal vs shoot power)
+    - goal detection 
+
+- Other movments logic
+    - When NOT in possesion 
+        - last line of defenders stand between the ball and the goal
+    - When in possesion
+        - other player run at same pace as player with ball (open to receive pass)
+        - run to area when player on the "band" (cross/centro)
+    - When too close to teammate get away (ideal tension is 1 ?) - dont let it get to close
+    
+- In general each player should have a TARGET and move to it (when set), target coould be any of these:
+    - the ball 
+    - another player 
+    - go back to formation
+    - the goal for shooting
+    - IF target is set, move player to it, and the movement logic just should set the new TARGET
+
+- allow 4 line formations like 5-2-1-2
+    - what role is the third line, middlefield or attackers ?
+
+
+
+============================
+STRATEGY NOTES
+
+- other strategies; long ball, offside trap, possesion, etc
+
+/ Adapt team influence area due to ball movement
+    / use teamStrategies to change the Team and player areaOfInfluence 
+    - areas overlap, the forward cross the middle line
+    - they dont shrink that much (attackers dont return to their own field almost never ?)
+
+- Allow strategy selection per team on the top bar
+    - update the team strategy (usefull for testing)
+
+- posibility of changing from posture: defensive, neutral, offensive
+
+- user input: unify all them into generic adapter if needed (exists already?)
+    - mouse
+    - keyboard
+    - controller
+    - touch ?
+
+REFERENCES
+----------
+http://www.escoladefutbol.com/beto/docs/sist_f11/sist_f11.htm
+
+https://medium.com/angular-in-depth/how-to-get-started-with-canvas-animations-in-angular-2f797257e5b4
+
+https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API
+
+https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations
